@@ -1,0 +1,287 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to My Creative World</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      perspective: 1000px;
+      padding-top: 80px;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 🌟 NAVIGATION BAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transform: translateY(-100%);
+      animation: slideDown 0.6s forwards 0.3s;
+    }
+
+    @keyframes slideDown {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: white;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-links a:hover::after {
+      width: 80%;
+    }
+
+    /* 🎇 MAIN CONTENT */
+    .container {
+      text-align: center;
+      padding: 3rem;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      transform-style: preserve-3d;
+      animation: float 6s ease-in-out infinite;
+      max-width: 800px;
+      z-index: 10;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+      opacity: 0;
+      animation: fadeInUp 1.5s forwards 0.5s;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      z-index: -1;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid white;
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.4s ease;
+      opacity: 0;
+      animation: fadeInUp 1s forwards 1.5s;
+    }
+
+    .btn:hover {
+      background: white;
+      color: #1a2a6c;
+      transform: scale(1.1);
+      box-shadow: 0 0 20px white;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1rem;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ✨ NAVIGATION BAR -->
+  <nav class="navbar">
+    <div class="logo">MyCreativeWorld</div>
+    <div class="nav-links">
+      <a href="{% url 'home1' %}">Home</a>
+      <a href="{% url 'about1' %}">About</a>
+      <a href="{% url 'contact1' %}">Contact</a>
+    </div>
+  </nav>
+
+  <!-- 🎇 MAIN CONTENT -->
+  <div class="container">
+    <h1>Welcome to My Creative World 🌟</h1>
+    <button class="btn" id="magicBtn">✨ Feel the Magic ✨</button>
+  </div>
+
+  <footer>Made with ❤️ and Django</footer>
+
+  <!-- 🌌 INTERNAL JAVASCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const body = document.body;
+      const btn = document.getElementById('magicBtn');
+
+      // Create floating sparkles
+      function createSparkle() {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight;
+        sparkle.style.left = `${x}px`;
+        sparkle.style.top = `${y}px`;
+        
+        const size = Math.random() * 6 + 2;
+        sparkle.style.width = `${size}px`;
+        sparkle.style.height = `${size}px`;
+        
+        const duration = Math.random() * 3 + 2;
+        sparkle.style.animation = `fadeInOut ${duration}s ease-in-out`;
+        
+        const style = document.createElement('style');
+        style.innerHTML = `
+          @keyframes fadeInOut {
+            0% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.5); }
+          }
+        `;
+        document.head.appendChild(style);
+        
+        body.appendChild(sparkle);
+        
+        setTimeout(() => {
+          sparkle.remove();
+          style.remove();
+        }, duration * 1000);
+      }
+
+      setInterval(createSparkle, 300);
+
+      btn.addEventListener('click', () => {
+        const newGradient = `linear-gradient(135deg, #${Math.floor(Math.random()*16777215).toString(16)}, #${Math.floor(Math.random()*16777215).toString(16)}, #${Math.floor(Math.random()*16777215).toString(16)})`;
+        body.style.background = newGradient;
+        body.style.backgroundSize = '400% 400%';
+        
+        for (let i = 0; i < 30; i++) {
+          setTimeout(createSparkle, i * 50);
+        }
+        
+        btn.textContent = "✨ Again? ✨";
+        btn.style.transform = 'scale(1.2)';
+        setTimeout(() => {
+          btn.style.transform = 'scale(1)';
+        }, 300);
+      });
+
+      body.addEventListener('mousemove', (e) => {
+        if (Math.random() > 0.9) {
+          const sparkle = document.createElement('div');
+          sparkle.classList.add('sparkle');
+          sparkle.style.left = `${e.pageX}px`;
+          sparkle.style.top = `${e.pageY}px`;
+          sparkle.style.width = `${Math.random() * 8 + 3}px`;
+          sparkle.style.height = sparkle.style.width;
+          sparkle.style.animation = 'fadeInOut 2s ease-in-out';
+          body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 2000);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
